@@ -1,0 +1,51 @@
+CREATE DATABASE Gestao;
+USE Gestao;
+
+CREATE TABLE Estoque
+(
+	ID INT AUTO_INCREMENT PRIMARY KEY,
+	Quantidade INT
+);
+
+CREATE TABLE ITEM
+(
+	ID INT AUTO_INCREMENT PRIMARY KEY,
+	ID_estoque int NOT NULL,
+	Nome VARCHAR(50),
+	Peso INT,
+	Validade DATE
+);
+
+CREATE TABLE Mode
+(
+	ID INT AUTO_INCREMENT PRIMARY KEY,
+	id_item int NOT NULL,
+	User_Mode VARCHAR(50),
+	Data_Mode date,
+	Tipo VARCHAR(50)
+);
+
+CREATE TABLE USER
+(
+	ID INT AUTO_INCREMENT PRIMARY KEY,
+	Nome VARCHAR(50),
+	Senha VARCHAR(50));
+
+
+ALTER TABLE item ADD FOREIGN KEY (ID_estoque) REFERENCES estoque(ID)ON DELETE CASCADE;
+ALTER TABLE Mode ADD FOREIGN KEY (ID_item) REFERENCES item(ID)ON DELETE CASCADE;
+
+
+
+INSERT INTO User (nome,senha)VALUES
+('pedro','333'),
+('joao','222'),
+('heitor','111');
+
+
+INSERT INTO Estoque (Quantidade)VALUES('20');
+
+INSERT INTO Item (id_estoque,nome,Quantidade,Peso,Validade)VALUES
+('1','Pedra','40','10','2025-12-11'),
+('1','Cimento','35','50','2025-12-22'),
+('1','Ferro','10','100','2026-03-23');
